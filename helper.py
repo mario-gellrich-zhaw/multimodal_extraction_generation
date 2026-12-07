@@ -33,8 +33,14 @@ from pathlib import Path
 import cv2
 import matplotlib.pyplot as plt
 import pandas as pd
+from dotenv import load_dotenv
 from openai import OpenAI
 from PIL import Image
+
+# Outside GitHub Codespaces the key can come from a '.env' file next to
+# this file (see .env.example). A key that is already set, e.g. the
+# Codespaces secret, is not overwritten.
+load_dotenv(Path(__file__).parent / ".env")
 
 # Folder with the course images and videos (next to this file).
 DATA = Path(__file__).parent / "data"
@@ -50,7 +56,8 @@ IMAGE_MODEL = "gpt-image-2"
 # ---------------------------------------------------------------------------
 
 def connect():
-    """Connect to the OpenAI API. The key is read from OPENAI_API_KEY."""
+    """Connect to the OpenAI API. The key is read from OPENAI_API_KEY
+    (Codespaces secret or .env file)."""
     # Retry with backoff: after a rate limit (429) or a timeout, the
     # OpenAI library waits a little longer after each failed try and
     # gives up after 5 retries. A call waits at most 60 seconds.
